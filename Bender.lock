@@ -67,8 +67,8 @@ packages:
     dependencies:
     - common_cells
   hci:
-    revision: 384e80b131653ab7d68058cdc1a01f4fa36bf7eb
-    version: 2.6.3
+    revision: 5c7f1a5eaf84ab5f126b4ee31eb0a66dd94ae662
+    version: null
     source:
       Git: https://github.com/pulp-platform/hci.git
     dependencies:

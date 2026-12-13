@@ -7,3 +7,12 @@ target/sim/vsim/vsim.wlf
 sw/inc/*
 .bender/** */
 target/sim/vsim/transcript**
+
+# open-source Yosys synthesis flow (synth/yosys.mk, scripts/synth-docker.sh)
+redmule.flist
+synth/tmp/
+synth/out/
+synth/reports/
+synth/tools/
+synth/tools-build/
+synth/*.log
