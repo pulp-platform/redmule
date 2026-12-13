@@ -58,6 +58,7 @@ include $(TargetPath)/$(target).mk
 include bender_common.mk
 include bender_sim.mk
 include bender_synth.mk
+include synth/yosys.mk
 
 ifeq ($(REDMULE_COMPLEX),1)
 	TEST_SRCS := $(SW)/redmule_complex.c
@@ -138,6 +139,41 @@ synth-ips:
 	$(common_targs) $(common_defs) \
 	$(synth_targs) $(synth_defs)   \
 	> ${compile_script_synth}
+
+# ---------------------------------------------------------------------------- #
+# Open-source Yosys synthesis flow for IHP SG13G2 (IHP Open PDK, 130nm),
+# inspired by pulp-platform/croc. `yosys-flist` generates the source file
+# list via bender (target 'synth'); `yosys` (synth/yosys.mk) runs the actual
+# synthesis. Tools are expected on PATH, e.g. inside the iic-osic-tools
+# container via scripts/synth-docker.sh.
+#
+#   make yosys-flist && make yosys          # bare metal
+#   ./scripts/synth-docker.sh               # containerized (recommended)
+# ---------------------------------------------------------------------------- #
+SV_FLIST   := $(RootDir)redmule.flist
+SYNTH_DEFS ?= SYNTHESIS COMMON_CELLS_ASSERTS_OFF
+# The CPUs used in the simulation testbenches (and the interconnect they drag
+# in) also define a 'synth' bender target; keep them out of the accelerator
+# synthesis file list.
+SYNTH_EXCLUDE ?= cv32e40p cv32e40x ibex apb axi cluster_interconnect l2_tcdm_hybrid_interco
+# Individual files that need protocol packages not present in the
+# accelerator-only file list (register_interface bridges to APB/AXI/TLUL).
+# hci_transaction_tracer has a trailing-comma bug in its parameter list when
+# SYNTHESIS is defined and is not instantiated by the accelerator.
+SYNTH_EXCLUDE_FILES ?= axi_to_reg axi_lite_to_reg apb_to_reg reg_to_apb reg_to_tlul hci_transaction_tracer
+
+yosys-flist: Bender.yml Bender.lock
+	$(Bender) update
+	$(Bender) script flist-plus -t synth $(foreach d,$(SYNTH_DEFS),-D $(d)) \
+		| grep -v -E '/($(subst $(space),|,$(SYNTH_EXCLUDE)))-' \
+		| grep -v -E '/($(subst $(space),|,$(SYNTH_EXCLUDE_FILES)))\.sv' > $(SV_FLIST)
+
+space := $(empty) $(empty)
+
+synth: yosys
+
+synth-clean: ys_clean
+	rm -f $(SV_FLIST)
 
 sw-clean:
 	rm -rf $(BUILD_DIR)
