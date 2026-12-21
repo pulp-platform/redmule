@@ -74,6 +74,7 @@ hw-run:
 	-gPROB_STALL=$(ProbStall)              \
 	+STIM_INSTR=$(STIM_INSTR)              \
 	+STIM_DATA=$(STIM_DATA)                \
+	$(RunArgs)                             \
 	-do "run -a"
 
 hw-all: hw-clean hw-script hw-build hw-run

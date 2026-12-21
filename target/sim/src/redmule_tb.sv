@@ -151,9 +151,36 @@ module redmule_tb
       other_r_valid <= data_req & (data_addr[31:24] == 8'h80);
   end
 
+  function automatic logic [31:0] xorshift32(logic [31:0] x);
+    x ^= x << 13;
+    x ^= x >> 17;
+    x ^= x << 5;
+    return x;
+  endfunction
+
+  // Write-only stalls (+STALL_WR=<per mille>): hold RedMulE's TCDM writes (Z stores) while its
+  // reads go on, as another master writing the same memory does on a platform. PROB_STALL
+  // stalls reads and writes together and does not move the stores relative to the loads.
+  // The pattern comes from a xorshift32 seeded by +STALL_WR_SEED, so it is the same in every simulator.
+  int unsigned stall_wr_pm, stall_wr_seed;
+  logic [31:0] stall_wr_rng;
+  logic        stall_wr_q;
+  initial begin
+    if (!$value$plusargs("STALL_WR=%d", stall_wr_pm)) stall_wr_pm = 0;
+    if (!$value$plusargs("STALL_WR_SEED=%d", stall_wr_seed)) stall_wr_seed = 1;
+  end
+  always_ff @(posedge clk_i or negedge rst_ni) begin
+    if (~rst_ni) begin
+      stall_wr_rng <= stall_wr_seed | 32'h1;
+    end else begin
+      stall_wr_rng <= xorshift32(stall_wr_rng);
+    end
+  end
+  assign stall_wr_q = (stall_wr_rng % 1000) < stall_wr_pm;
+
   // RedMulE TCDM initiator fanned out over MP word-wide banks of the data memory.
   for(genvar ii=0; ii<MP; ii++) begin : tcdm_binding
-    assign tcdm[ii].req  = redmule_tcdm.req;
+    assign tcdm[ii].req  = redmule_tcdm.req & ~(stall_wr_q & ~redmule_tcdm.wen);
     assign tcdm[ii].add  = redmule_tcdm.add + ii*4;
     assign tcdm[ii].wen  = redmule_tcdm.wen;
     assign tcdm[ii].be   = redmule_tcdm.be[(ii+1)*4-1:ii*4];

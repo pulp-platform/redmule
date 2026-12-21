@@ -57,6 +57,7 @@ hw-run:
 	$(VerilatorAbsObjDir)/$(Vmodule)_tb_wrap \
 	+STIM_INSTR=$(STIM_INSTR)           \
 	+STIM_DATA=$(STIM_DATA)             \
+	$(RunArgs)                          \
 	$(if $(filter 1,$(gui)),,+NOTRACE)
 #ifeq ($(gui),1)
 #	$(GtkWave) $(VerilatorWaves)

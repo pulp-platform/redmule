@@ -825,11 +825,6 @@ module redmule_scheduler
                           ~check_w_valid  && check_w_valid_en     ||
                           ~check_y_loaded && check_y_loaded_en
                         ) || z_wait_counter_q == NumPipeRegs && flgs_z_buffer_i.z_priority
-                          // Hold the y_push_height load (z_wait_counter_q == NumPipeRegs-1) until the
-                          // pending Z store completes: y_height is decoded from y_cols_iter_q, which only
-                          // advances when that store retires (flgs_z_buffer_i.empty). Without this, a store
-                          // retiring on the same edge as the load makes y_push_height take the previous
-                          // K-tile's height (e.g. the K leftover), and lanes y_height..D-1 are not pushed.
                           || z_wait_en && z_wait_counter_q == NumPipeRegs-1 && flgs_z_buffer_i.z_priority
                           || current_state == WAIT && ~check_x_full && check_x_full_en;
 
