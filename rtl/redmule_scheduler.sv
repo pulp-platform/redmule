@@ -825,6 +825,7 @@ module redmule_scheduler
                           ~check_w_valid  && check_w_valid_en     ||
                           ~check_y_loaded && check_y_loaded_en
                         ) || z_wait_counter_q == NumPipeRegs && flgs_z_buffer_i.z_priority
+                          || z_wait_en && z_wait_counter_q == NumPipeRegs-1 && flgs_z_buffer_i.z_priority
                           || current_state == WAIT && ~check_x_full && check_x_full_en;
 
   always_ff @(posedge clk_i or negedge rst_ni) begin : first_load_register
