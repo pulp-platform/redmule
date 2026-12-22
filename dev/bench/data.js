@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795614341615,
+  "lastUpdate": 1797931516718,
   "repoUrl": "https://github.com/pulp-platform/redmule",
   "entries": {
     "Execution cycles": [
@@ -8057,6 +8057,1590 @@ window.BENCHMARK_DATA = {
           {
             "name": "8x32_p3/redmule_regression:M24_N32_K2",
             "value": 240,
+            "unit": "cycles"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "FrancescoConti@users.noreply.github.com",
+            "name": "Francesco Conti",
+            "username": "FrancescoConti"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "bda4b9fa3a0ef9ec84dee7cc4c3078dcd40460ef",
+          "message": "Hold the y_push_height load until the pending Z store completes (#105)\n\nA rare, but not impossible, race may happen when traffic collisions hit differently loads and stores.\n\nIf the pending Z store completes on the same clock edge as the load,\ny_push_height gets the height of the previous K tile. At the boundary\nfrom the K leftover tile to the first K tile of the next M block, this\nis the leftover height (for example 10, not 16). The Z buffer then\npushes only the first y_height lanes of Y. The other lanes keep the\naccumulators of the previous tile, and the engine adds the new\nproducts to them. Thus the result is incorrect.\n\nThe engine already stalls on flgs_z_buffer_i.z_priority, but only at\nz_wait_counter_q == NumPipeRegs, one edge after the load. This change\nalso stalls at the load edge while z_priority is high. The load then\noccurs after the store completes, when y_cols_iter_q is correct. When\nno store is pending at the load edge, there is no extra stall. The\nstore does not depend on stall_engine, so the stall cannot block it.\n\nThe PR also adds a regression test dedicated to the issue.",
+          "timestamp": "2026-12-22T10:06:07+01:00",
+          "tree_id": "968c89e2c8c784b9a4988dd1e0a399c33b7f5fe5",
+          "url": "https://github.com/pulp-platform/redmule/commit/bda4b9fa3a0ef9ec84dee7cc4c3078dcd40460ef"
+        },
+        "date": 1797931516075,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "8x8/redmule_regression:M32_N64_K24_MATMUL",
+            "value": 1066,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M1_N1_K1",
+            "value": 72,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M8_N24_K1",
+            "value": 97,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M48_N32_K32_W_OFFSET7",
+            "value": 1280,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M2_N16_K2",
+            "value": 74,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M16_N32_K33",
+            "value": 444,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M4_N32_K1",
+            "value": 111,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M1_N32_K8",
+            "value": 112,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M2_N16_K4",
+            "value": 76,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M2_N16_K1",
+            "value": 73,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M8_N16_K2",
+            "value": 80,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M2_N16_K8",
+            "value": 80,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M32_N32_K17",
+            "value": 578,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M24_N18_K32",
+            "value": 388,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M24_N32_K2",
+            "value": 242,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M128_N9_K8_MATMUL",
+            "value": 554,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M17_N17_K17",
+            "value": 354,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M1_N16_K8",
+            "value": 79,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M13_N8_K74_STALL_WR",
+            "value": 1584,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M4_N32_K2",
+            "value": 112,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M48_N32_K19",
+            "value": 848,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M6_N32_K4",
+            "value": 116,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M4_N32_K8",
+            "value": 118,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M1_N24_K2",
+            "value": 90,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M8_N24_K2",
+            "value": 98,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M8_N32_K8",
+            "value": 120,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M320_N9_K8_MATMUL",
+            "value": 1322,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M48_N32_K32_REORD",
+            "value": 853,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M2_N24_K4",
+            "value": 94,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M16_N32_K18",
+            "value": 311,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M16_N8_K16",
+            "value": 128,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M2_N32_K2",
+            "value": 108,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M12_N16_K16",
+            "value": 128,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M1_N16_K1",
+            "value": 72,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M2_N24_K2",
+            "value": 92,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M16_N16_K24",
+            "value": 190,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M8_N32_K2",
+            "value": 114,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M30_N32_K18",
+            "value": 574,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M24_N16_K18",
+            "value": 264,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M16_N8_K24",
+            "value": 190,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M1_N4_K1",
+            "value": 72,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M2_N32_K1",
+            "value": 107,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M32_N32_K24",
+            "value": 579,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M1_N16_K4",
+            "value": 75,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M4_N16_K4",
+            "value": 78,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M16_N1_K16",
+            "value": 128,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M16_N16_K17",
+            "value": 183,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M18_N32_K16",
+            "value": 256,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M4_N16_K2",
+            "value": 76,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M8_N16_K17",
+            "value": 113,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M1_N16_K2",
+            "value": 73,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M30_N32_K17",
+            "value": 573,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M96_N96_K96",
+            "value": 14029,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M8_N16_K4",
+            "value": 82,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M1_N32_K4",
+            "value": 108,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M128_N128_K128",
+            "value": 33085,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M2_N24_K1",
+            "value": 91,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M24_N16_K16",
+            "value": 160,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M24_N32_K17",
+            "value": 444,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M4_N32_K4",
+            "value": 114,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M12_N30_K16",
+            "value": 192,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M36_N32_K32",
+            "value": 719,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M1_N24_K4",
+            "value": 92,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M4_N24_K1",
+            "value": 95,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M4_N24_K8",
+            "value": 102,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M16_N16_K15",
+            "value": 127,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M32_N48_K25",
+            "value": 840,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M16_N2_K16",
+            "value": 128,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M1_N32_K1",
+            "value": 105,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M4_N24_K2",
+            "value": 96,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M4_N16_K1",
+            "value": 75,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M1_N24_K8",
+            "value": 96,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M48_N32_K32_W_OFFSET17",
+            "value": 1299,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M2_N32_K4",
+            "value": 110,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M1_N24_K1",
+            "value": 89,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M24_N8_K16",
+            "value": 160,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M4_N16_K8",
+            "value": 82,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M48_N32_K32",
+            "value": 853,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M32_N8_K16",
+            "value": 196,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M24_N16_K17",
+            "value": 263,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M16_N3_K16",
+            "value": 128,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M33_N33_K33",
+            "value": 1296,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M48_N32_K32_W_OFFSET16",
+            "value": 913,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M4_N24_K4",
+            "value": 98,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M1_N32_K2",
+            "value": 106,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M1_N2_K1",
+            "value": 72,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M16_N4_K16",
+            "value": 128,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M8_N24_K4",
+            "value": 100,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M128_N9_K8",
+            "value": 674,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M8_N16_K1",
+            "value": 79,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M1_N32_K8_REORD",
+            "value": 112,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M8_N24_K8",
+            "value": 104,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M8_N16_K8",
+            "value": 86,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M8_N32_K4",
+            "value": 116,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M16_N32_K18_REORD",
+            "value": 311,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M16_N16_K13",
+            "value": 125,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M320_N9_K8",
+            "value": 1634,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M12_N30_K15",
+            "value": 191,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M2_N32_K8",
+            "value": 114,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M2_N24_K8",
+            "value": 98,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M48_N48_K48",
+            "value": 1825,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M24_N20_K32",
+            "value": 388,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M1_N3_K1",
+            "value": 72,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x8/redmule_regression:M8_N32_K1",
+            "value": 113,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M32_N8_K16",
+            "value": 166,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M16_N4_K16",
+            "value": 150,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M2_N24_K1",
+            "value": 139,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M1_N4_K1",
+            "value": 120,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M2_N16_K1",
+            "value": 121,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M24_N16_K17",
+            "value": 237,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M1_N24_K2",
+            "value": 138,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M48_N32_K32_W_OFFSET16",
+            "value": 667,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M32_N64_K24_MATMUL",
+            "value": 544,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M4_N32_K1",
+            "value": 159,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M2_N16_K4",
+            "value": 124,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M128_N9_K8_MATMUL",
+            "value": 365,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M16_N16_K24",
+            "value": 228,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M12_N30_K16",
+            "value": 186,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M33_N33_K33",
+            "value": 994,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M1_N2_K1",
+            "value": 120,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M8_N24_K8",
+            "value": 158,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M2_N16_K8",
+            "value": 128,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M17_N17_K17",
+            "value": 279,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M16_N32_K18_REORD",
+            "value": 301,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M24_N16_K16",
+            "value": 158,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M16_N32_K18",
+            "value": 301,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M16_N3_K16",
+            "value": 150,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M1_N24_K8",
+            "value": 144,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M4_N24_K2",
+            "value": 144,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M2_N32_K8",
+            "value": 162,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M4_N16_K4",
+            "value": 126,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M8_N24_K4",
+            "value": 154,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M128_N9_K8",
+            "value": 472,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M2_N24_K4",
+            "value": 142,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M4_N16_K1",
+            "value": 123,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M32_N32_K24",
+            "value": 375,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M1_N16_K8",
+            "value": 127,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M96_N96_K96",
+            "value": 7013,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M1_N32_K8_REORD",
+            "value": 160,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M30_N32_K18",
+            "value": 360,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M48_N32_K32",
+            "value": 637,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M4_N16_K8",
+            "value": 130,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M2_N32_K1",
+            "value": 155,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M8_N16_K1",
+            "value": 127,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M1_N16_K2",
+            "value": 121,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M4_N16_K2",
+            "value": 124,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M8_N24_K2",
+            "value": 152,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M48_N32_K19",
+            "value": 624,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M1_N3_K1",
+            "value": 120,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M2_N32_K4",
+            "value": 158,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M12_N16_K16",
+            "value": 146,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M2_N24_K2",
+            "value": 140,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M8_N16_K4",
+            "value": 130,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M1_N24_K4",
+            "value": 140,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M8_N16_K17",
+            "value": 205,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M2_N24_K8",
+            "value": 146,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M16_N2_K16",
+            "value": 150,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M12_N30_K15",
+            "value": 185,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M32_N48_K25",
+            "value": 486,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M16_N16_K15",
+            "value": 149,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M1_N32_K8",
+            "value": 160,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M16_N8_K24",
+            "value": 228,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M128_N128_K128",
+            "value": 15951,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M18_N32_K16",
+            "value": 198,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M8_N32_K8",
+            "value": 174,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M1_N32_K2",
+            "value": 154,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M36_N32_K32",
+            "value": 577,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M8_N16_K2",
+            "value": 128,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M24_N18_K32",
+            "value": 332,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M8_N32_K1",
+            "value": 167,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M320_N9_K8_MATMUL",
+            "value": 881,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M1_N16_K4",
+            "value": 123,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M24_N16_K18",
+            "value": 238,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M48_N32_K32_REORD",
+            "value": 637,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M16_N8_K16",
+            "value": 150,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M48_N48_K48",
+            "value": 1205,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M4_N24_K8",
+            "value": 150,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M48_N32_K32_W_OFFSET17",
+            "value": 953,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M4_N32_K8",
+            "value": 166,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M4_N32_K4",
+            "value": 162,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M8_N32_K2",
+            "value": 168,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M1_N32_K1",
+            "value": 153,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M32_N32_K17",
+            "value": 368,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M48_N32_K32_W_OFFSET7",
+            "value": 953,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M1_N16_K1",
+            "value": 120,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M16_N32_K33",
+            "value": 432,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M2_N32_K2",
+            "value": 156,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M13_N8_K74_STALL_WR",
+            "value": 0,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M24_N32_K17",
+            "value": 338,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M320_N9_K8",
+            "value": 1144,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M4_N32_K2",
+            "value": 160,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M24_N8_K16",
+            "value": 158,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M4_N24_K4",
+            "value": 146,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M16_N16_K17",
+            "value": 221,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M8_N16_K8",
+            "value": 134,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M4_N24_K1",
+            "value": 143,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M6_N32_K4",
+            "value": 166,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M8_N24_K1",
+            "value": 151,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M8_N32_K4",
+            "value": 170,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M24_N32_K2",
+            "value": 197,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M24_N20_K32",
+            "value": 332,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M30_N32_K17",
+            "value": 359,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M2_N16_K2",
+            "value": 122,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M1_N24_K1",
+            "value": 137,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M16_N1_K16",
+            "value": 150,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M1_N1_K1",
+            "value": 120,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M16_N16_K13",
+            "value": 147,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32/redmule_regression:M1_N32_K4",
+            "value": 156,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M4_N24_K4",
+            "value": 190,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M4_N32_K4",
+            "value": 222,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M128_N9_K8",
+            "value": 559,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M1_N4_K1",
+            "value": 152,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M32_N48_K25",
+            "value": 345,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M8_N32_K2",
+            "value": 224,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M320_N9_K8",
+            "value": 1345,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M2_N24_K8",
+            "value": 192,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M8_N24_K2",
+            "value": 192,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M48_N32_K32_REORD",
+            "value": 408,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M48_N32_K32_W_OFFSET7",
+            "value": 783,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M48_N32_K32_W_OFFSET16",
+            "value": 783,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M2_N32_K8",
+            "value": 224,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M2_N32_K1",
+            "value": 217,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M1_N1_K1",
+            "value": 152,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M36_N32_K32",
+            "value": 408,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M48_N32_K32_W_OFFSET17",
+            "value": 783,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M18_N32_K16",
+            "value": 248,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M4_N32_K8",
+            "value": 226,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M8_N32_K8",
+            "value": 230,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M24_N32_K2",
+            "value": 240,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M1_N24_K4",
+            "value": 187,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M16_N16_K13",
+            "value": 179,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M16_N32_K18_REORD",
+            "value": 248,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M24_N8_K16",
+            "value": 190,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M1_N16_K2",
+            "value": 153,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M2_N32_K4",
+            "value": 220,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M16_N8_K16",
+            "value": 182,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M1_N24_K2",
+            "value": 185,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M16_N4_K16",
+            "value": 182,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M32_N64_K24_MATMUL",
+            "value": 375,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M2_N24_K1",
+            "value": 185,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M4_N16_K8",
+            "value": 162,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M4_N16_K2",
+            "value": 156,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M2_N16_K8",
+            "value": 160,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M2_N24_K2",
+            "value": 186,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M16_N16_K15",
+            "value": 181,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M1_N16_K8",
+            "value": 159,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M2_N32_K2",
+            "value": 218,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M1_N16_K4",
+            "value": 155,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M8_N16_K2",
+            "value": 160,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M8_N16_K8",
+            "value": 166,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M12_N30_K16",
+            "value": 242,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M24_N20_K32",
+            "value": 238,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M12_N30_K15",
+            "value": 241,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M16_N8_K24",
+            "value": 190,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M1_N32_K1",
+            "value": 216,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M2_N16_K1",
+            "value": 153,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M4_N24_K8",
+            "value": 194,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M1_N2_K1",
+            "value": 152,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M1_N32_K4",
+            "value": 219,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M1_N16_K1",
+            "value": 152,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M8_N24_K4",
+            "value": 194,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M33_N33_K33",
+            "value": 810,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M8_N24_K1",
+            "value": 191,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M24_N16_K18",
+            "value": 192,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M8_N32_K1",
+            "value": 223,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M6_N32_K4",
+            "value": 224,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M13_N8_K74_STALL_WR",
+            "value": 0,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M320_N9_K8_MATMUL",
+            "value": 1131,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M24_N32_K17",
+            "value": 255,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M8_N24_K8",
+            "value": 198,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M1_N32_K8_REORD",
+            "value": 223,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M16_N3_K16",
+            "value": 182,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M16_N32_K18",
+            "value": 248,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M128_N9_K8_MATMUL",
+            "value": 465,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M30_N32_K17",
+            "value": 261,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M1_N3_K1",
+            "value": 152,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M1_N24_K8",
+            "value": 191,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M48_N32_K19",
+            "value": 395,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M17_N17_K17",
+            "value": 216,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M16_N16_K17",
+            "value": 183,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M4_N16_K1",
+            "value": 155,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M48_N32_K32",
+            "value": 408,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M12_N16_K16",
+            "value": 178,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M16_N32_K33",
+            "value": 367,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M4_N16_K4",
+            "value": 158,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M8_N16_K17",
+            "value": 175,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M8_N32_K4",
+            "value": 226,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M8_N16_K4",
+            "value": 162,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M96_N96_K96",
+            "value": 3929,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M4_N24_K1",
+            "value": 187,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M16_N1_K16",
+            "value": 182,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M1_N32_K8",
+            "value": 223,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M48_N48_K48",
+            "value": 945,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M4_N32_K1",
+            "value": 219,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M2_N16_K4",
+            "value": 156,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M2_N24_K4",
+            "value": 188,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M1_N32_K2",
+            "value": 217,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M24_N16_K16",
+            "value": 190,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M32_N32_K17",
+            "value": 263,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M30_N32_K18",
+            "value": 262,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M24_N18_K32",
+            "value": 238,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M1_N24_K1",
+            "value": 184,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M32_N32_K24",
+            "value": 270,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M4_N24_K2",
+            "value": 188,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M4_N32_K2",
+            "value": 220,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M2_N16_K2",
+            "value": 154,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M128_N128_K128",
+            "value": 9080,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M16_N16_K24",
+            "value": 190,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M8_N16_K1",
+            "value": 159,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M32_N8_K16",
+            "value": 198,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M16_N2_K16",
+            "value": 182,
+            "unit": "cycles"
+          },
+          {
+            "name": "8x32_p3/redmule_regression:M24_N16_K17",
+            "value": 191,
             "unit": "cycles"
           }
         ]
