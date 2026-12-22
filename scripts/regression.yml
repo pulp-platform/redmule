@@ -12,9 +12,9 @@
 # array of scripts/regression-list.sh.
 
 redmule_regression:
-  M13_N8_K74_STALL_WR: # Z stores delayed vs. loads across the K-leftover -> next M block boundary (y_push_height load race)
+  M13_N8_K74_STALL_WR: # Z stores delayed vs. loads across the K-leftover -> next M block boundary (y_push_height load race); M=13 spans two M blocks only for Width 8
     path: .
-    command: make golden M=13 N=8 K=74 && make sw-clean sw-build M=13 N=8 K=74 REDMULE_COMPLEX=0 Gcc= && for s in 2 3 6 7 8 9 10 11; do make hw-run M=13 N=8 K=74 REDMULE_COMPLEX=0 target=$Target RunArgs="+STALL_WR=950 +STALL_WR_SEED=$s" | tee target/sim/$Target/transcript_13_8_74_wr$s && grep -q '\[TB\] - Success!' target/sim/$Target/transcript_13_8_74_wr$s || exit 1; done
+    command: test "$RedmuleWidth" = 8 || exit 0; make golden M=13 N=8 K=74 && make sw-clean sw-build M=13 N=8 K=74 REDMULE_COMPLEX=0 Gcc= && for s in 2 3 4; do make hw-run M=13 N=8 K=74 REDMULE_COMPLEX=0 target=$Target RunArgs="+STALL_WR=950 +STALL_WR_SEED=$s" | tee target/sim/$Target/transcript_13_8_74_wr$s && grep -q '\[TB\] - Success!' target/sim/$Target/transcript_13_8_74_wr$s || exit 1; done
   M96_N96_K96:
     path: .
     command: make golden M=96 N=96 K=96 && make sw-clean sw-build M=96 N=96 K=96 REDMULE_COMPLEX=0 Gcc= && make hw-run M=96 N=96 K=96 REDMULE_COMPLEX=0 target=$Target | tee target/sim/$Target/transcript_96_96_96 && grep -q '\[TB\] - Success!' target/sim/$Target/transcript_96_96_96

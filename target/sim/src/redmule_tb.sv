@@ -171,7 +171,7 @@ module redmule_tb
   end
   always_ff @(posedge clk_i or negedge rst_ni) begin
     if (~rst_ni) begin
-      stall_wr_rng <= stall_wr_seed | 32'h1;
+      stall_wr_rng <= (stall_wr_seed == 0) ? 32'h1 : stall_wr_seed;
     end else begin
       stall_wr_rng <= xorshift32(stall_wr_rng);
     end
